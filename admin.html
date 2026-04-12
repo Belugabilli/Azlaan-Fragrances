@@ -16,9 +16,9 @@
 <nav class="navbar">
   <div class="nav-container">
     <a class="logo" href="index.html">
-  <img src="logo.png" alt="Azlaan Fragrances Logo" class="logo-img" />
-  <span>Azlaan Fragrances</span>
-</a>
+      <img src="logo.png" alt="Azlaan Fragrances Logo" class="logo-img" />
+      <span>Azlaan Fragrances</span>
+    </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="products.html">Products</a></li>
@@ -65,7 +65,7 @@
             <label>Product Badge</label>
             <select id="productBadge">
               <option value="none">No Badge</option>
-              <option value="premium">⭐ Premium</option>
+              <option value="premium">⭐ Premium Collection</option>
               <option value="new">🆕 New Arrival</option>
               <option value="top">🔥 Top Selling</option>
             </select>
@@ -90,10 +90,20 @@
           <label>Description</label>
           <textarea id="productDescription" rows="3" required placeholder="Describe the fragrance…"></textarea>
         </div>
+        
+        <!-- Multiple Images Section -->
         <div class="form-group">
-          <label>Image URL</label>
-          <input type="url" id="productImage" required placeholder="https://example.com/perfume.jpg" />
+          <label><i class="fas fa-images"></i> Product Images (Up to 5)</label>
+          <div class="images-input-group">
+            <input type="url" id="productImage" placeholder="Main Image URL *" required />
+            <input type="url" id="productImage2" placeholder="Image 2 (Optional)" />
+            <input type="url" id="productImage3" placeholder="Image 3 (Optional)" />
+            <input type="url" id="productImage4" placeholder="Image 4 (Optional)" />
+            <input type="url" id="productImage5" placeholder="Image 5 (Optional)" />
+          </div>
+          <small>Enter valid image URLs. First image is the main display image.</small>
         </div>
+        
         <button type="submit" class="admin-submit-btn">
           <i class="fas fa-save"></i> Add Product
         </button>
@@ -179,7 +189,7 @@
           <label>Product Badge</label>
           <select id="editBadge">
             <option value="none">No Badge</option>
-            <option value="premium">⭐ Premium</option>
+            <option value="premium">⭐ Premium Collection</option>
             <option value="new">🆕 New Arrival</option>
             <option value="top">🔥 Top Selling</option>
           </select>
@@ -203,10 +213,19 @@
         <label>Description</label>
         <textarea id="editDescription" rows="3" required></textarea>
       </div>
+      
+      <!-- Edit Multiple Images Section -->
       <div class="form-group">
-        <label>Image URL</label>
-        <input type="url" id="editImage" required />
+        <label><i class="fas fa-images"></i> Product Images (Up to 5)</label>
+        <div class="images-input-group">
+          <input type="url" id="editImage" placeholder="Main Image URL *" required />
+          <input type="url" id="editImage2" placeholder="Image 2 (Optional)" />
+          <input type="url" id="editImage3" placeholder="Image 3 (Optional)" />
+          <input type="url" id="editImage4" placeholder="Image 4 (Optional)" />
+          <input type="url" id="editImage5" placeholder="Image 5 (Optional)" />
+        </div>
       </div>
+      
       <button type="submit" class="admin-submit-btn" style="width:100%;justify-content:center;">
         <i class="fas fa-save"></i> Update Product
       </button>

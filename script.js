@@ -1,9 +1,13 @@
 // ============================================================
-// script.js — Azlaan Fragrances · All Logic
+// script.js — Azlaan Fragrances · All Logic (Updated with Multiple Images)
 // ============================================================
 
 // ── WhatsApp number (change this!) ───────────────────────────
 const WA_NUMBER = '919238516041';
+
+// Global variable for modal image carousel
+let currentProductImages = [];
+let currentImageIndex = 0;
 
 // ── Toast ─────────────────────────────────────────────────────
 function showToast(message, type = 'success') {
@@ -96,6 +100,17 @@ function escapeHtml(text) {
 // ── Format price ──────────────────────────────────────────────
 function formatPrice(price) {
   return '₹' + Number(price).toLocaleString('en-IN');
+}
+
+// ── Get all product images array ──────────────────────────────
+function getProductImages(product) {
+  const images = [];
+  if (product.image_url) images.push(product.image_url);
+  if (product.image_url2) images.push(product.image_url2);
+  if (product.image_url3) images.push(product.image_url3);
+  if (product.image_url4) images.push(product.image_url4);
+  if (product.image_url5) images.push(product.image_url5);
+  return images.length > 0 ? images : ['https://images.unsplash.com/photo-1541643600914-78b084683702?w=400'];
 }
 
 // ── Get Badge HTML ────────────────────────────────────────────
@@ -287,7 +302,55 @@ function renderProductCard(p, i = 0) {
 }
 
 // ============================================================
-// PRODUCTS — Featured (home, 4 items)
+// CATEGORY PRODUCTS LOADING (Products Page)
+// ============================================================
+async function loadCategoryProducts() {
+  const { data: products, error } = await supabase
+    .from('products')
+    .select('*')
+    .eq('show', true)
+    .order('display_order', { ascending: true, nullsFirst: false });
+
+  if (error) {
+    console.error('Error loading products:', error);
+    return;
+  }
+
+  if (!products || products.length === 0) {
+    const emptyMessage = '<div class="loading-spinner" style="grid-column:1/-1;"><i class="fas fa-wind"></i> No fragrances available yet.</div>';
+    document.getElementById('new-arrivals-products').innerHTML = emptyMessage;
+    document.getElementById('top-selling-products').innerHTML = emptyMessage;
+    document.getElementById('premium-products').innerHTML = emptyMessage;
+    document.getElementById('normal-products').innerHTML = emptyMessage;
+    return;
+  }
+
+  // Filter products by badge type
+  const newArrivals = products.filter(p => p.badge === 'new');
+  const topSelling = products.filter(p => p.badge === 'top');
+  const premium = products.filter(p => p.badge === 'premium');
+  const normal = products.filter(p => !p.badge || p.badge === 'none');
+
+  // Render each section
+  document.getElementById('new-arrivals-products').innerHTML = 
+    newArrivals.length > 0 ? newArrivals.map((p, i) => renderProductCard(p, i)).join('') : 
+    '<div class="empty-section"><i class="fas fa-box-open"></i><p>No new arrivals yet</p></div>';
+  
+  document.getElementById('top-selling-products').innerHTML = 
+    topSelling.length > 0 ? topSelling.map((p, i) => renderProductCard(p, i)).join('') : 
+    '<div class="empty-section"><i class="fas fa-chart-line"></i><p>No top selling products yet</p></div>';
+  
+  document.getElementById('premium-products').innerHTML = 
+    premium.length > 0 ? premium.map((p, i) => renderProductCard(p, i)).join('') : 
+    '<div class="empty-section"><i class="fas fa-crown"></i><p>No premium products yet</p></div>';
+  
+  document.getElementById('normal-products').innerHTML = 
+    normal.length > 0 ? normal.map((p, i) => renderProductCard(p, i)).join('') : 
+    '<div class="empty-section"><i class="fas fa-gem"></i><p>No products available</p></div>';
+}
+
+// ============================================================
+// FEATURED PRODUCTS (Home page)
 // ============================================================
 async function loadFeaturedProducts() {
   const container = document.getElementById('featured-products');
@@ -317,36 +380,7 @@ async function loadFeaturedProducts() {
 }
 
 // ============================================================
-// PRODUCTS — All (products page)
-// ============================================================
-async function loadAllProducts() {
-  const container = document.getElementById('all-products');
-  if (!container) return;
-
-  const { data: products, error } = await supabase
-    .from('products')
-    .select('*')
-    .eq('show', true)
-    .order('display_order', { ascending: true, nullsFirst: false });
-
-  if (error) {
-    container.innerHTML = '<p style="text-align:center;color:#5a5448;">Error loading products.</p>';
-    return;
-  }
-
-  if (!products || products.length === 0) {
-    container.innerHTML = `
-      <div class="loading-spinner" style="grid-column:1/-1;">
-        <i class="fas fa-wind"></i> No fragrances available yet.
-      </div>`;
-    return;
-  }
-
-  container.innerHTML = products.map((p, i) => renderProductCard(p, i)).join('');
-}
-
-// ============================================================
-// PRODUCT MODAL
+// PRODUCT MODAL WITH MULTIPLE IMAGES CAROUSEL
 // ============================================================
 async function openProductModal(productId) {
   const { data: product, error } = await supabase
@@ -360,6 +394,10 @@ async function openProductModal(productId) {
     return;
   }
 
+  // Store images for carousel
+  currentProductImages = getProductImages(product);
+  currentImageIndex = 0;
+
   const modal = document.getElementById('productModal');
   const modalName = document.getElementById('modalName');
   const modalPrice = document.getElementById('modalPrice');
@@ -369,8 +407,8 @@ async function openProductModal(productId) {
   const modalImage = document.getElementById('modalImage');
   const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
   const modalBadge = document.getElementById('modalBadge');
+  const modalThumbnails = document.getElementById('modalThumbnails');
 
-  const imgSrc = product.image_url || 'https://images.unsplash.com/photo-1541643600914-78b084683702?w=400';
   const waText = encodeURIComponent(`Hi! I want to order ${product.name} - ${formatPrice(product.price)}`);
   const badgeHTML = getBadgeHTML(product.badge);
   const discount = getDiscountPercent(product.mrp, product.price);
@@ -401,11 +439,56 @@ async function openProductModal(productId) {
   }
   
   modalDescription.textContent = product.description || 'No description available. This premium fragrance is crafted with the finest ingredients to provide an unforgettable experience.';
-  modalImage.src = imgSrc;
+  modalImage.src = currentProductImages[0];
   modalImage.alt = product.name;
   modalWhatsappBtn.href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
 
+  // Generate thumbnails
+  if (currentProductImages.length > 1) {
+    modalThumbnails.innerHTML = currentProductImages.map((img, idx) => `
+      <div class="thumbnail ${idx === 0 ? 'active' : ''}" onclick="setModalImage(${idx})">
+        <img src="${img}" alt="Thumbnail ${idx + 1}">
+      </div>
+    `).join('');
+    modalThumbnails.style.display = 'flex';
+  } else {
+    modalThumbnails.style.display = 'none';
+  }
+
   modal.style.display = 'flex';
+}
+
+function changeModalImage(direction) {
+  if (currentProductImages.length <= 1) return;
+  
+  currentImageIndex = (currentImageIndex + direction + currentProductImages.length) % currentProductImages.length;
+  const modalImage = document.getElementById('modalImage');
+  modalImage.src = currentProductImages[currentImageIndex];
+  
+  // Update active thumbnail
+  const thumbnails = document.querySelectorAll('.thumbnail');
+  thumbnails.forEach((thumb, idx) => {
+    if (idx === currentImageIndex) {
+      thumb.classList.add('active');
+    } else {
+      thumb.classList.remove('active');
+    }
+  });
+}
+
+function setModalImage(index) {
+  currentImageIndex = index;
+  const modalImage = document.getElementById('modalImage');
+  modalImage.src = currentProductImages[currentImageIndex];
+  
+  const thumbnails = document.querySelectorAll('.thumbnail');
+  thumbnails.forEach((thumb, idx) => {
+    if (idx === currentImageIndex) {
+      thumb.classList.add('active');
+    } else {
+      thumb.classList.remove('active');
+    }
+  });
 }
 
 function closeProductModal() {
@@ -523,7 +606,7 @@ function reorderProducts() {
 }
 
 // ============================================================
-// ADMIN — Add, Edit, Delete Products
+// ADMIN — Add, Edit, Delete Products with Multiple Images
 // ============================================================
 async function addProduct(event) {
   event.preventDefault();
@@ -536,17 +619,23 @@ async function addProduct(event) {
   const display_order = document.getElementById('productOrder').value ? parseInt(document.getElementById('productOrder').value) : null;
   const show        = document.getElementById('productShow').checked;
   const description = document.getElementById('productDescription').value.trim();
+  
+  // Get all images
   const image_url   = document.getElementById('productImage').value.trim();
+  const image_url2  = document.getElementById('productImage2').value.trim() || null;
+  const image_url3  = document.getElementById('productImage3').value.trim() || null;
+  const image_url4  = document.getElementById('productImage4').value.trim() || null;
+  const image_url5  = document.getElementById('productImage5').value.trim() || null;
 
-  if (!name || isNaN(price) || !description) {
-    return showToast('Please fill all required fields.', 'error');
+  if (!name || isNaN(price) || !description || !image_url) {
+    return showToast('Please fill all required fields (Name, Price, Description, Main Image).', 'error');
   }
 
   if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding…'; }
 
   const { error } = await supabase
     .from('products')
-    .insert([{ name, price, mrp, badge, display_order, show, description, image_url }]);
+    .insert([{ name, price, mrp, badge, display_order, show, description, image_url, image_url2, image_url3, image_url4, image_url5 }]);
 
   if (error) {
     showToast('Error adding product: ' + error.message, 'error');
@@ -588,6 +677,10 @@ function openEditModal(id) {
     document.getElementById('editShow').checked      = data.show !== false;
     document.getElementById('editDescription').value = data.description || '';
     document.getElementById('editImage').value       = data.image_url || '';
+    document.getElementById('editImage2').value      = data.image_url2 || '';
+    document.getElementById('editImage3').value      = data.image_url3 || '';
+    document.getElementById('editImage4').value      = data.image_url4 || '';
+    document.getElementById('editImage5').value      = data.image_url5 || '';
   });
 }
 
@@ -603,13 +696,23 @@ async function updateProduct(event) {
   const display_order = document.getElementById('editOrder').value ? parseInt(document.getElementById('editOrder').value) : null;
   const show        = document.getElementById('editShow').checked;
   const description = document.getElementById('editDescription').value.trim();
+  
+  // Get all images
   const image_url   = document.getElementById('editImage').value.trim();
+  const image_url2  = document.getElementById('editImage2').value.trim() || null;
+  const image_url3  = document.getElementById('editImage3').value.trim() || null;
+  const image_url4  = document.getElementById('editImage4').value.trim() || null;
+  const image_url5  = document.getElementById('editImage5').value.trim() || null;
+
+  if (!name || isNaN(price) || !description || !image_url) {
+    return showToast('Please fill all required fields.', 'error');
+  }
 
   if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating…'; }
 
   const { error } = await supabase
     .from('products')
-    .update({ name, price, mrp, badge, display_order, show, description, image_url })
+    .update({ name, price, mrp, badge, display_order, show, description, image_url, image_url2, image_url3, image_url4, image_url5 })
     .eq('id', id);
 
   if (error) {
