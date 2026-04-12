@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Shop Luxury Perfumes — Azlaan Fragrances Collection | Oud, Woody, Musky</title>
+  <meta name="description" content="Explore our exquisite collection of luxury perfumes. Shop Oud, Woody, Musky notes for men and women. 100% authentic fragrances with COD available." />
+  <meta name="keywords" content="buy perfume online, luxury perfume collection, oud perfume, azlaan fragrances, premium scents, eau de parfum" />
+  <meta name="robots" content="index, follow" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Shop Luxury Perfumes — Azlaan Fragrances Collection" />
+  <meta property="og:description" content="Discover our premium fragrance collection. Authentic luxury perfumes for every occasion." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://azlaanfragrances.com/logo.png" />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  
+  <!-- Product Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Azlaan Fragrances Collection",
+    "description": "Premium luxury perfumes for men and women",
+    "numberOfItems": "10",
+    "itemListElement": []
+  }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Rest of your products.html remains the same -->
+  <div id="toast-container" class="toast-container"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="logo" href="index.html">
+  <img src="logo.png" alt="Azlaan Fragrances Logo" class="logo-img" />
+  <span>Azlaan Fragrances</span>
+</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li id="admin-nav" style="display:none;"><a href="admin.html">Admin Panel</a></li>
+      <li id="user-name-nav" style="display:none;" class="user-greeting"></li>
+      <li id="auth-nav"><a href="login.html">Login</a></li>
+      <li id="signup-nav"><a href="signup.html">Signup</a></li>
+      <li id="logout-nav" style="display:none;">
+        <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </li>
+    </ul>
+    <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+  </div>
+</nav>
+
+<main>
+  <section class="page-header">
+    <div class="container">
+      <h1>Our Exquisite Collection</h1>
+      <p>Discover the perfect scent for every moment</p>
+    </div>
+  </section>
+
+  <section class="products-page">
+    <div class="container">
+      <div class="products-grid" id="all-products">
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-pulse"></i> Loading fragrances…
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Product Detail Modal -->
+<div id="productModal" class="product-modal" style="display:none;">
+  <div class="product-modal-content">
+    <span class="product-modal-close">&times;</span>
+    <div class="product-modal-body">
+      <div class="product-modal-image">
+        <img id="modalImage" src="" alt="">
+        <div class="product-modal-badge" id="modalBadge">
+          <i class="fas fa-crown"></i> Premium Fragrance
+        </div>
+      </div>
+      <div class="product-modal-info">
+        <h2 id="modalName"></h2>
+        <div class="modal-meta">
+          <span class="modal-brand"><i class="fas fa-tag"></i> Azlaan Fragrances</span>
+        </div>
+        <div class="modal-price-section">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-mrp" id="modalMrp"></span>
+          <span class="modal-discount" id="modalDiscount"></span>
+        </div>
+        <div class="modal-description-section">
+          <h4><i class="fas fa-info-circle"></i> Product Description</h4>
+          <p id="modalDescription"></p>
+        </div>
+        <div class="modal-notes">
+          <p><i class="fas fa-check-circle"></i> 100% Authentic Fragrance</p>
+          <p><i class="fas fa-check-circle"></i> Free Shipping on orders above ₹999</p>
+          <p><i class="fas fa-check-circle"></i> 7 Days Easy Return Policy</p>
+        </div>
+        <a href="#" id="modalWhatsappBtn" class="modal-whatsapp-btn" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-brand">
+    <img src="logo.png" alt="Azlaan Fragrances Logo" class="footer-logo" />
+    Azlaan Fragrances
+  </p>
+  <p>&copy; 2026 Azlaan Fragrances — Essence of Prestige</p>
+  <p class="footer-credit">
+    Designed and Developed with <span class="heart">❤️</span> by
+    <a href="#" target="_blank">Hanish Aggarwal</a>
+  </p>
+</footer>
+
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script>
+  checkAuth();
+  setupLogout();
+  loadAllProducts();
+</script>
+</body>
+</html>

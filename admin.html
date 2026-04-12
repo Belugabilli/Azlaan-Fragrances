@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Azlaan Fragrances</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="logo" href="index.html">
+  <img src="logo.png" alt="Azlaan Fragrances Logo" class="logo-img" />
+  <span>Azlaan Fragrances</span>
+</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="admin.html" class="active">Admin Panel</a></li>
+      <li id="user-name-nav" style="display:none;" class="user-greeting"></li>
+      <li id="logout-nav">
+        <button id="logout-btn" class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </li>
+    </ul>
+    <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+  </div>
+</nav>
+
+<main>
+  <div class="admin-container">
+
+    <div class="admin-header">
+      <h1> Admin Dashboard</h1>
+      <p>Manage your fragrance collection</p>
+    </div>
+
+    <!-- Add Product Form -->
+    <div class="admin-form-card">
+      <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+      <form id="addProductForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="productName" required placeholder="e.g. Royal Oud" />
+          </div>
+          <div class="form-group">
+            <label>Selling Price (₹)</label>
+            <input type="number" id="productPrice" step="0.01" min="0" required placeholder="e.g. 1099" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>MRP (₹) - Original Price</label>
+            <input type="number" id="productMrp" step="0.01" min="0" placeholder="e.g. 1999" />
+          </div>
+          <div class="form-group">
+            <label>Product Badge</label>
+            <select id="productBadge">
+              <option value="none">No Badge</option>
+              <option value="premium">⭐ Premium</option>
+              <option value="new">🆕 New Arrival</option>
+              <option value="top">🔥 Top Selling</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Display Order (1 = First)</label>
+            <input type="number" id="productOrder" min="0" step="1" placeholder="e.g. 1, 2, 3..." />
+            <small>Lower number appears first</small>
+          </div>
+          <div class="form-group">
+            <label>&nbsp;</label>
+            <div style="margin-top: 8px;">
+              <label style="display: flex; align-items: center; gap: 8px;">
+                <input type="checkbox" id="productShow" checked> Show on Website
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="productDescription" rows="3" required placeholder="Describe the fragrance…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="url" id="productImage" required placeholder="https://example.com/perfume.jpg" />
+        </div>
+        <button type="submit" class="admin-submit-btn">
+          <i class="fas fa-save"></i> Add Product
+        </button>
+      </form>
+    </div>
+
+    <!-- Product List with Order Controls -->
+    <div class="admin-products-list">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <h2><i class="fas fa-list"></i> Manage Products</h2>
+        <div class="sort-controls">
+          <label>Sort by:</label>
+          <select id="productSortOrder">
+            <option value="order_asc">Display Order (Low to High)</option>
+            <option value="order_desc">Display Order (High to Low)</option>
+            <option value="name_asc">Name (A to Z)</option>
+            <option value="name_desc">Name (Z to A)</option>
+            <option value="price_asc">Price (Low to High)</option>
+            <option value="price_desc">Price (High to Low)</option>
+            <option value="id_desc">Newest First</option>
+            <option value="id_asc">Oldest First</option>
+          </select>
+          <button onclick="reorderProducts()" class="reorder-btn">
+            <i class="fas fa-sort-amount-down"></i> Apply Sort
+          </button>
+        </div>
+      </div>
+      <div id="adminProductsGrid" class="admin-grid">
+        <div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading…</div>
+      </div>
+    </div>
+
+    <!-- Users List Section -->
+    <div class="admin-users-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <h2><i class="fas fa-users"></i> Registered Users</h2>
+        <div class="user-stats" id="userStats"></div>
+      </div>
+      <div class="users-table-container">
+        <table class="users-table" id="usersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Registered On</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr><td colspan="5" class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading users...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h3><i class="fas fa-edit"></i> Edit Product</h3>
+    <form id="editProductForm" novalidate>
+      <input type="hidden" id="editId" />
+      <div class="form-row">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="editName" required />
+        </div>
+        <div class="form-group">
+          <label>Selling Price (₹)</label>
+          <input type="number" id="editPrice" step="0.01" min="0" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>MRP (₹) - Original Price</label>
+          <input type="number" id="editMrp" step="0.01" min="0" />
+        </div>
+        <div class="form-group">
+          <label>Product Badge</label>
+          <select id="editBadge">
+            <option value="none">No Badge</option>
+            <option value="premium">⭐ Premium</option>
+            <option value="new">🆕 New Arrival</option>
+            <option value="top">🔥 Top Selling</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Display Order</label>
+          <input type="number" id="editOrder" min="0" step="1" />
+        </div>
+        <div class="form-group">
+          <label>&nbsp;</label>
+          <div style="margin-top: 8px;">
+            <label style="display: flex; align-items: center; gap: 8px;">
+              <input type="checkbox" id="editShow"> Show on Website
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="editDescription" rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Image URL</label>
+        <input type="url" id="editImage" required />
+      </div>
+      <button type="submit" class="admin-submit-btn" style="width:100%;justify-content:center;">
+        <i class="fas fa-save"></i> Update Product
+      </button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-brand">
+    <img src="logo.png" alt="Azlaan Fragrances Logo" class="footer-logo" />
+    Azlaan Fragrances
+  </p>
+  <p>&copy; 2026 Azlaan Fragrances — Essence of Prestige</p>
+  <p class="footer-credit">
+    Designed and Developed with <span class="heart">❤️</span> by
+    <a href="#" target="_blank">Hanish Aggarwal</a>
+  </p>
+</footer>
+
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script>
+  checkAdminAccess();
+  setupLogout();
+  loadAdminProducts();
+  loadAllUsers();
+
+  const u = localStorage.getItem('azlaan_user');
+  if (u) {
+    const ud = JSON.parse(u);
+    const nav = document.getElementById('user-name-nav');
+    if (nav) {
+      nav.style.display = 'block';
+      nav.innerHTML = `<i class="fas fa-user"></i> ${ud.name}`;
+    }
+  }
+</script>
+</body>
+</html>

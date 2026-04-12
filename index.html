@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1.0, viewport-fit=cover" />
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>Azlaan Fragrances — Luxury Perfumes for Men & Women | Premium Scents</title>
+  <meta name="title" content="Azlaan Fragrances — Luxury Perfumes for Men & Women | Premium Scents" />
+  <meta name="description" content="Discover Azlaan Fragrances - Premium luxury perfumes for men and women. Shop Oud, Woody, Musky notes. 100% authentic fragrances with free shipping." />
+  <meta name="keywords" content="Azlaan Fragrances, luxury perfume, premium fragrance, oud perfume, men perfume, women perfume, attar, gift set, Eau de Parfum, oriental cologne" />
+  <meta name="author" content="Azlaan Fragrances" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="English" />
+  <meta name="revisit-after" content="7 days" />
+  
+  <!-- Open Graph / Facebook Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://azlaanfragrances.com/" />
+  <meta property="og:title" content="Azlaan Fragrances — Luxury Perfumes for Men & Women" />
+  <meta property="og:description" content="Discover premium luxury fragrances. Shop Oud, Woody, and Musky notes. 100% authentic with free shipping." />
+  <meta property="og:image" content="https://azlaanfragrances.com/logo.png" />
+  
+  <!-- Twitter Meta Tags -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://azlaanfragrances.com/" />
+  <meta property="twitter:title" content="Azlaan Fragrances — Luxury Perfumes" />
+  <meta property="twitter:description" content="Discover premium luxury fragrances. Shop authentic perfumes with free shipping." />
+  <meta property="twitter:image" content="https://azlaanfragrances.com/logo.png" />
+  
+  <!-- Favicon / Logo for Tab -->
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="shortcut icon" type="image/png" href="logo.png" />
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://azlaanfragrances.com/" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Azlaan Fragrances",
+    "url": "https://azlaanfragrances.com",
+    "logo": "https://azlaanfragrances.com/logo.png",
+    "description": "Premium luxury fragrance brand offering authentic perfumes for men and women",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "IN"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+919174217892"
+    },
+    "sameAs": [
+      "https://www.instagram.com/azlaanfragrances",
+      "https://wa.me/919174217892"
+    ]
+  }
+  </script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Navbar with Logo Image -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="logo" href="index.html">
+      <img src="logo.png" alt="Azlaan Fragrances Logo" class="logo-img" />
+      <span>Azlaan Fragrances</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li id="admin-nav" style="display:none;"><a href="admin.html">Admin Panel</a></li>
+      <li id="user-name-nav" style="display:none;" class="user-greeting"></li>
+      <li id="auth-nav"><a href="login.html">Login</a></li>
+      <li id="signup-nav"><a href="signup.html">Signup</a></li>
+      <li id="logout-nav" style="display:none;">
+        <button id="logout-btn" class="logout-btn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </li>
+    </ul>
+    <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<main>
+  <section class="hero">
+    <div class="hero-content">
+
+      <h1 class="hero-title">Azlaan Fragrances</h1>
+      <p class="hero-tagline">Scent that stays, story that speaks</p>
+      <a href="products.html" class="cta-btn">
+        Discover Collection <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured">
+    <div class="container">
+      <h2 class="section-title">Signature Scents</h2>
+      <p class="section-subtitle">Handpicked for the discerning few</p>
+      <div class="products-grid" id="featured-products">
+        <div class="loading-spinner">
+          <i class="fas fa-spinner fa-pulse"></i> Loading masterpieces…
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <p class="footer-brand">
+    <img src="logo.png" alt="Azlaan Fragrances Logo" class="footer-logo" />
+    Azlaan Fragrances
+  </p>
+  <p>&copy; 2026 Azlaan Fragrances — Essence of Prestige</p>
+  <p class="footer-credit">
+    Designed and Developed with <span class="heart">❤️</span> by
+    <a href="#" target="_blank">Hanish Aggarwal</a>
+  </p>
+</footer>
+
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script>
+  checkAuth();
+  setupLogout();
+  loadFeaturedProducts();
+</script>
+</body>
+</html>
