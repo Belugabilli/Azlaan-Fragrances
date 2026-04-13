@@ -52,15 +52,32 @@
             <input type="text" id="productName" required placeholder="e.g. Royal Oud" />
           </div>
           <div class="form-group">
-            <label>Selling Price (₹)</label>
-            <input type="number" id="productPrice" step="0.01" min="0" required placeholder="e.g. 1099" />
+            <label>Product Type</label>
+            <select id="productType" required>
+              <option value="perfume">Perfume</option>
+              <option value="attar">Attar</option>
+              <option value="other">Other</option>
+            </select>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
+            <label>Selling Price (₹)</label>
+            <input type="number" id="productPrice" step="0.01" min="0" required placeholder="e.g. 1099" />
+            <small>Base price (will be used if no size selected)</small>
+          </div>
+          <div class="form-group">
             <label>MRP (₹) - Original Price</label>
             <input type="number" id="productMrp" step="0.01" min="0" placeholder="e.g. 1999" />
           </div>
+        </div>
+        
+        <!-- Dynamic Size/Pricing Section -->
+        <div id="sizePriceSection" class="size-price-section">
+          <!-- Content will be dynamically populated by JavaScript -->
+        </div>
+        
+        <div class="form-row">
           <div class="form-group">
             <label>Product Badge</label>
             <select id="productBadge">
@@ -70,13 +87,13 @@
               <option value="top">🔥 Top Selling</option>
             </select>
           </div>
-        </div>
-        <div class="form-row">
           <div class="form-group">
             <label>Display Order (1 = First)</label>
             <input type="number" id="productOrder" min="0" step="1" placeholder="e.g. 1, 2, 3..." />
             <small>Lower number appears first</small>
           </div>
+        </div>
+        <div class="form-row">
           <div class="form-group">
             <label>&nbsp;</label>
             <div style="margin-top: 8px;">
@@ -136,7 +153,7 @@
       </div>
     </div>
 
-    <!-- Users List Section -->
+    <!-- Users List Section - Updated without ID and Country Code -->
     <div class="admin-users-section">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
         <h2><i class="fas fa-users"></i> Registered Users</h2>
@@ -146,7 +163,6 @@
         <table class="users-table" id="usersTable">
           <thead>
             <tr>
-              <th>ID</th>
               <th>Name</th>
               <th>Email</th>
               <th>Mobile</th>
@@ -154,7 +170,7 @@
             </tr>
           </thead>
           <tbody id="usersTableBody">
-            <tr><td colspan="5" class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading users...</td></tr>
+            <tr><td colspan="4" class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading users......</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,15 +192,31 @@
           <input type="text" id="editName" required />
         </div>
         <div class="form-group">
-          <label>Selling Price (₹)</label>
-          <input type="number" id="editPrice" step="0.01" min="0" required />
+          <label>Product Type</label>
+          <select id="editProductType">
+            <option value="perfume">Perfume</option>
+            <option value="attar">Attar</option>
+            <option value="other">Other</option>
+          </select>
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
+          <label>Selling Price (₹)</label>
+          <input type="number" id="editPrice" step="0.01" min="0" required />
+        </div>
+        <div class="form-group">
           <label>MRP (₹) - Original Price</label>
           <input type="number" id="editMrp" step="0.01" min="0" />
         </div>
+      </div>
+      
+      <!-- Dynamic Size/Pricing Edit Section -->
+      <div id="editSizePriceSection" class="size-price-section">
+        <!-- Content will be dynamically populated by JavaScript -->
+      </div>
+      
+      <div class="form-row">
         <div class="form-group">
           <label>Product Badge</label>
           <select id="editBadge">
@@ -194,12 +226,12 @@
             <option value="top">🔥 Top Selling</option>
           </select>
         </div>
-      </div>
-      <div class="form-row">
         <div class="form-group">
           <label>Display Order</label>
           <input type="number" id="editOrder" min="0" step="1" />
         </div>
+      </div>
+      <div class="form-row">
         <div class="form-group">
           <label>&nbsp;</label>
           <div style="margin-top: 8px;">
